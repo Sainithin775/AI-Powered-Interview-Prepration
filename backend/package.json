@@ -1,0 +1,12 @@
+{
+  "name": "ai-interview-prep-backend",
+  "version": "1.0.0",
+  "description": "Backend database server for AI-Powered Interview Preparation Platform",
+  "main": "db.json",
+  "scripts": {
+    "start": "json-server --watch db.json --port 3000"
+  },
+  "dependencies": {
+    "json-server": "^0.17.4"
+  }
+}

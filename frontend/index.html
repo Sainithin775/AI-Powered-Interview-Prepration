@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrepAI - AI-Powered Interview Preparation Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- AUTHENTICATION OVERLAY (Login & Registration) -->
+    <div class="auth-overlay" id="auth-overlay">
+        <div class="auth-card glass-panel">
+            <div class="auth-brand">
+                <div class="logo-icon"><i class="fa-solid fa-brain-circuit"></i></div>
+                <span>PrepAI Portal</span>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" id="tab-login" onclick="toggleAuthTab('login')">Login</button>
+                <button class="auth-tab-btn" id="tab-register" onclick="toggleAuthTab('register')">Register</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" required placeholder="alex.coder@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+            </form>
+            
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form hidden">
+                <div class="form-group">
+                    <label for="reg-fullname">Full Name *</label>
+                    <input type="text" id="reg-fullname" placeholder="Alex Coder">
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email Address *</label>
+                    <input type="email" id="reg-email" placeholder="alex.coder@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password *</label>
+                    <input type="password" id="reg-password" placeholder="••••••••">
+                </div>
+                <div class="form-group" id="reg-target-group">
+                    <label for="reg-target-role">Target Role *</label>
+                    <select id="reg-target-role">
+                        <option value="Software Engineer">Software Engineer</option>
+                        <option value="Full Stack Developer" selected>Full Stack Developer</option>
+                        <option value="Frontend Developer">Frontend Developer</option>
+                        <option value="Backend Developer">Backend Developer</option>
+                        <option value="Data Engineer">Data Engineer</option>
+                        <option value="Data Analyst">Data Analyst</option>
+                    </select>
+                </div>
+                <div class="form-group" id="reg-skills-group">
+                    <label for="reg-skills">Skills (Comma-separated) *</label>
+                    <input type="text" id="reg-skills" placeholder="JavaScript, React, SQL, HTML/CSS">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg"><i class="fa-solid fa-user-plus"></i> Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- App Container (Hidden until logged in) -->
+    <div class="app-container hidden" id="app-wrapper">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-brain-circuit"></i>
+                </div>
+                <span>PrepAI</span>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#" class="nav-item user-only active" data-view="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item admin-only hidden" data-view="admin-dashboard">
+                    <i class="fa-solid fa-toolbox"></i>
+                    <span>Admin Panel</span>
+                </a>
+                <a href="#" class="nav-item user-only" data-view="interview-setup">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                    <span>AI Mock Interview</span>
+                </a>
+                <a href="#" class="nav-item user-only" data-view="resume-analyzer">
+                    <i class="fa-solid fa-file-shield"></i>
+                    <span>Resume Analyzer</span>
+                </a>
+                <a href="#" class="nav-item user-only" data-view="performance">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item user-only" data-view="history">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>History</span>
+                </a>
+                <a href="#" class="nav-item admin-only hidden" data-view="question-bank">
+                    <i class="fa-solid fa-database"></i>
+                    <span>Question Bank</span>
+                </a>
+                <a href="#" class="nav-item user-only" data-view="career-guidance">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>Career Guidance</span>
+                </a>
+                <a href="#" class="nav-item user-only" data-view="leaderboard">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="#" class="nav-item user-only" data-view="bonus-modules">
+                    <i class="fa-solid fa-puzzle-piece"></i>
+                    <span>Practice Suites</span>
+                </a>
+                <a href="#" class="nav-item" data-view="profile">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="#" class="nav-item logout-nav-item" id="sidebar-logout-btn">
+                    <i class="fa-solid fa-right-from-bracket text-red"></i>
+                    <span>Sign Out</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="current-user-info">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name" id="sidebar-user-name">Alex Coder</span>
+                        <span class="user-role" id="sidebar-user-role">Full Stack Developer</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Header Status Bar -->
+            <header class="content-header">
+                <div class="header-search">
+                    <h2 class="view-title" id="current-view-title">Dashboard</h2>
+                </div>
+                <div class="header-actions">
+                    <!-- Date & Time -->
+                    <div class="header-datetime glass-panel">
+                        <i class="fa-regular fa-calendar-days"></i>
+                        <span id="live-datetime">June 21, 2026 09:30 PM</span>
+                    </div>
+                    
+                    <!-- Streak Indicator -->
+                    <div class="streak-badge glass-panel" title="Daily Interview Streak" id="header-streak-badge">
+                        <span class="streak-emoji">🔥</span>
+                        <span id="user-streak-counter">5 Days</span>
+                    </div>
+                    
+                    <!-- Theme Toggle -->
+                    <button class="theme-toggle-btn glass-panel" id="theme-toggle" title="Toggle Theme">
+                        <i class="fa-solid fa-sun light-icon"></i>
+                        <i class="fa-solid fa-moon dark-icon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Active Booking Banner -->
+            <div id="active-booking-alert" class="booking-alert-banner hidden" style="margin: 15px 24px 0 24px; padding: 16px; border-radius: var(--border-radius-md); background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(59, 130, 246, 0.2) 100%); border: 1px solid var(--accent-purple); display: flex; align-items: center; justify-content: space-between; gap: 15px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
+                <div style="display: flex; align-items: center; gap: 12px; color: var(--text-primary);">
+                    <i class="fa-solid fa-bell text-purple" style="font-size: 1.3rem; animation: pulse 1.5s infinite;"></i>
+                    <div>
+                        <strong id="booking-alert-title" style="display: block;">Upcoming Mock Ready</strong>
+                        <span id="booking-alert-desc" style="font-size: 0.85rem; color: var(--text-secondary);">Your scheduled mock is starting now. You have 5 minutes to start.</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="start-scheduled-test-btn" style="padding: 8px 16px; font-size: 0.85rem; cursor: pointer;"><i class="fa-solid fa-play"></i> Start Test Now</button>
+            </div>
+
+            <!-- Scrollable View Container -->
+            <div class="view-container">
+                <!-- ADMIN DASHBOARD VIEW -->
+                <section id="admin-dashboard" class="content-view">
+                    <!-- Key Admin Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon purple-gradient">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Registered Users</h3>
+                                <p class="stat-value" id="admin-total-users">2</p>
+                                <span class="stat-subtext">Active accounts</span>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon blue-gradient">
+                                <i class="fa-solid fa-database"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Questions In Bank</h3>
+                                <p class="stat-value" id="admin-total-questions">37</p>
+                                <span class="stat-subtext">Across 14 categories</span>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon green-gradient">
+                                <i class="fa-solid fa-headset"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Interviews Conducted</h3>
+                                <p class="stat-value" id="admin-total-sessions">2</p>
+                                <span class="stat-subtext">Completed mocks</span>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon orange-gradient">
+                                <i class="fa-solid fa-circle-nodes"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Database Status</h3>
+                                <p class="stat-value" id="admin-db-status">Online</p>
+                                <span class="stat-subtext">Mock Server connected</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Directory Panel -->
+                    <div class="glass-panel table-panel">
+                        <h3 class="panel-title"><i class="fa-solid fa-users-viewfinder"></i> User Directory</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Target Role</th>
+                                        <th>Skills</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-user-rows">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 1. DASHBOARD VIEW -->
+                <section id="dashboard" class="content-view active">
+                    <!-- Key Statistics Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon purple-gradient">
+                                <i class="fa-solid fa-video"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Interviews</h3>
+                                <p class="stat-value" id="dash-total-interviews">12</p>
+                                <span class="stat-subtext">Completed sessions</span>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon blue-gradient">
+                                <i class="fa-solid fa-clipboard-question"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Questions Answered</h3>
+                                <p class="stat-value" id="dash-total-questions">42</p>
+                                <span class="stat-subtext">Across categories</span>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon green-gradient">
+                                <i class="fa-solid fa-gauge-high"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Average Score</h3>
+                                <p class="stat-value" id="dash-avg-score">84%</p>
+                                <span class="stat-subtext">Evaluation system</span>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon orange-gradient">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Daily Target</h3>
+                                <p class="stat-value" id="dash-daily-target">100%</p>
+                                <span class="stat-subtext" id="dash-target-subtext">1/1 Interviews today</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Middle Section Grid -->
+                    <div class="dashboard-mid-grid">
+                        <!-- Progress Cards & Streaks -->
+                        <div class="glass-panel progress-analytics-card">
+                            <h3 class="panel-title"><i class="fa-solid fa-circle-notch"></i> Progress Metrics</h3>
+                            <div class="radial-progress-container">
+                                <div class="radial-progress-item">
+                                    <div class="radial-outer" id="weekly-progress-radial" style="background: conic-gradient(var(--accent-purple) 0deg, var(--glass-border) 0deg);">
+                                        <div class="radial-inner">
+                                            <span class="radial-value" id="weekly-progress-text">75%</span>
+                                        </div>
+                                    </div>
+                                    <span class="radial-label">Weekly Goal</span>
+                                </div>
+                                <div class="radial-progress-item">
+                                    <div class="radial-outer" id="monthly-progress-radial" style="background: conic-gradient(var(--accent-green) 0deg, var(--glass-border) 0deg);">
+                                        <div class="radial-inner">
+                                            <span class="radial-value" id="monthly-progress-text">88%</span>
+                                        </div>
+                                    </div>
+                                    <span class="radial-label">Monthly Goal</span>
+                                </div>
+                            </div>
+                            <div class="skills-highlight-box">
+                                <div class="skill-tier">
+                                    <span class="tier-label strong"><i class="fa-solid fa-circle-check"></i> Strong Skills:</span>
+                                    <div class="skills-tag-list" id="dash-strong-skills">
+                                        <span class="skill-tag badge-green">JavaScript</span>
+                                        <span class="skill-tag badge-green">SQL</span>
+                                    </div>
+                                </div>
+                                <div class="skill-tier">
+                                    <span class="tier-label weak"><i class="fa-solid fa-triangle-exclamation"></i> Focus Areas:</span>
+                                    <div class="skills-tag-list" id="dash-weak-skills">
+                                        <span class="skill-tag badge-red">Operating Systems</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Interview launcher / Upcoming Mocks -->
+                        <div class="glass-panel upcoming-mocks-card">
+                            <h3 class="panel-title"><i class="fa-solid fa-circle-play"></i> Launch Next Mock Session</h3>
+                            <div class="launch-banner">
+                                <p>Select your favorite category and start simulating instant verbal or written interview feedback immediately!</p>
+                                <button class="btn btn-primary" onclick="navigateToView('interview-setup')">
+                                    <i class="fa-solid fa-bolt"></i> Start Practice Session
+                                </button>
+                            </div>
+                            <hr class="panel-divider">
+                            <h4>Upcoming Booked Mocks</h4>
+                            <ul class="upcoming-mocks-list" id="upcoming-mocks-list">
+                                <li>
+                                    <div class="mock-date-badge">
+                                        <span class="mock-month">JUN</span>
+                                        <span class="mock-day">22</span>
+                                    </div>
+                                    <div class="mock-details">
+                                        <h5>System Design Mock</h5>
+                                        <p>Difficulty: Hard &bull; 10:00 AM</p>
+                                    </div>
+                                    <span class="status-pill status-upcoming">Scheduled</span>
+                                </li>
+                                <li>
+                                    <div class="mock-date-badge">
+                                        <span class="mock-month">JUN</span>
+                                        <span class="mock-day">24</span>
+                                    </div>
+                                    <div class="mock-details">
+                                        <h5>React & Frontend Architecture</h5>
+                                        <p>Difficulty: Medium &bull; 03:30 PM</p>
+                                    </div>
+                                    <span class="status-pill status-upcoming">Scheduled</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Today's Activity Table -->
+                    <div class="glass-panel table-panel">
+                        <h3 class="panel-title"><i class="fa-solid fa-receipt"></i> Today's Activity</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Category</th>
+                                        <th>Difficulty</th>
+                                        <th>Duration</th>
+                                        <th>Score</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboard-activity-rows">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. USER PROFILE VIEW -->
+                <section id="profile" class="content-view">
+                    <div class="profile-layout-grid">
+                        <!-- Profile Card summary -->
+                        <div class="glass-panel profile-sidebar-panel">
+                            <div class="profile-avatar-large">
+                                <i class="fa-solid fa-user-astronaut"></i>
+                            </div>
+                            <h3 id="profile-card-name">Alex Coder</h3>
+                            <p class="profile-card-role" id="profile-card-role">Full Stack Developer</p>
+                            <div class="profile-social-links">
+                                <a id="profile-linkedin-link" href="#" target="_blank" class="social-icon-btn"><i class="fa-brands fa-linkedin"></i></a>
+                                <a id="profile-github-link" href="#" target="_blank" class="social-icon-btn"><i class="fa-brands fa-github"></i></a>
+                            </div>
+                            <hr class="panel-divider">
+                            <div class="resume-status-card">
+                                <h4><i class="fa-solid fa-file-pdf"></i> Attached Resume</h4>
+                                <p id="profile-resume-name">Alex_Coder_Resume.pdf</p>
+                                <div class="upload-btn-wrapper">
+                                    <button class="btn btn-outline btn-block"><i class="fa-solid fa-cloud-arrow-up"></i> Upload New</button>
+                                    <input type="file" id="profile-resume-input" accept=".pdf,.docx,.txt" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form editor panel -->
+                        <div class="glass-panel profile-form-panel">
+                            <h3 class="panel-title"><i class="fa-solid fa-user-pen"></i> Edit Personal Portfolio</h3>
+                            <form id="profile-form" class="profile-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="prof-fullname">Full Name *</label>
+                                        <input type="text" id="prof-fullname" required placeholder="Alex Coder">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="prof-email">Email Address *</label>
+                                        <input type="email" id="prof-email" required placeholder="alex.coder@example.com">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="prof-phone">Phone Number</label>
+                                        <input type="text" id="prof-phone" placeholder="+1 (555) 123-4567">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="prof-role">Target Job Role *</label>
+                                        <select id="prof-role" required>
+                                            <option value="Software Engineer">Software Engineer</option>
+                                            <option value="Full Stack Developer">Full Stack Developer</option>
+                                            <option value="Frontend Developer">Frontend Developer</option>
+                                            <option value="Backend Developer">Backend Developer</option>
+                                            <option value="Data Engineer">Data Engineer</option>
+                                            <option value="Data Analyst">Data Analyst</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="prof-skills">Skills (Comma-separated) *</label>
+                                    <input type="text" id="prof-skills" required placeholder="JavaScript, React, Node.js, Python, SQL">
+                                </div>
+
+                                <hr class="panel-divider">
+                                <h4>Education History</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="prof-degree">Degree & Major</label>
+                                        <input type="text" id="prof-degree" placeholder="B.S. in Computer Science">
+                                    </div>
+                                    <div class="form-group flex-2">
+                                        <label for="prof-school">School / University</label>
+                                        <input type="text" id="prof-school" placeholder="Tech University">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="prof-eduyear">Year</label>
+                                        <input type="text" id="prof-eduyear" placeholder="2024">
+                                    </div>
+                                </div>
+
+                                <hr class="panel-divider">
+                                <h4>Professional Experience</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="prof-exprole">Role / Position</label>
+                                        <input type="text" id="prof-exprole" placeholder="Frontend Intern">
+                                    </div>
+                                    <div class="form-group flex-2">
+                                        <label for="prof-expcompany">Company Name</label>
+                                        <input type="text" id="prof-expcompany" placeholder="WebCorp Solutions">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="prof-expduration">Duration</label>
+                                        <input type="text" id="prof-expduration" placeholder="6 Months">
+                                    </div>
+                                </div>
+
+                                <hr class="panel-divider">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="prof-linkedin"><i class="fa-brands fa-linkedin text-blue"></i> LinkedIn URL</label>
+                                        <input type="url" id="prof-linkedin" placeholder="https://linkedin.com/in/alex-coder">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="prof-github"><i class="fa-brands fa-github text-purple"></i> GitHub URL</label>
+                                        <input type="url" id="prof-github" placeholder="https://github.com/alex-coder">
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Profile Settings</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. INTERVIEW SETUP VIEW -->
+                <section id="interview-setup" class="content-view">
+                    <div class="setup-layout">
+                        <div class="glass-panel setup-panel">
+                            <h3 class="panel-title"><i class="fa-solid fa-sliders"></i> Customize Your Mock Session</h3>
+                            
+                            <div class="setup-grid">
+                                <div class="setup-group">
+                                    <label class="setup-label"><i class="fa-solid fa-list-check"></i> Choose Domain Category</label>
+                                    <div class="category-cards-grid" id="setup-category-grid">
+                                        <!-- Categories generated dynamically -->
+                                    </div>
+                                </div>
+
+                                <div class="setup-sidebar">
+                                    <div class="setup-group">
+                                        <label class="setup-label"><i class="fa-solid fa-temperature-empty"></i> Select Difficulty</label>
+                                        <div class="difficulty-selectors">
+                                            <label class="diff-radio">
+                                                <input type="radio" name="difficulty" value="Easy" checked>
+                                                <span class="diff-btn diff-easy">Easy</span>
+                                            </label>
+                                            <label class="diff-radio">
+                                                <input type="radio" name="difficulty" value="Medium">
+                                                <span class="diff-btn diff-medium">Medium</span>
+                                            </label>
+                                            <label class="diff-radio">
+                                                <input type="radio" name="difficulty" value="Hard">
+                                                <span class="diff-btn diff-hard">Hard</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="setup-group">
+                                        <label class="setup-label"><i class="fa-solid fa-keyboard"></i> Interview Mode</label>
+                                        <div class="mode-selectors">
+                                            <label class="mode-radio">
+                                                <input type="radio" name="interview-mode" value="text" checked>
+                                                <span class="mode-btn"><i class="fa-solid fa-font"></i> Written Mode</span>
+                                            </label>
+                                            <label class="mode-radio">
+                                                <input type="radio" name="interview-mode" value="voice">
+                                                <span class="mode-btn"><i class="fa-solid fa-microphone"></i> Voice & Speech Mode</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="setup-info-box">
+                                        <h4><i class="fa-solid fa-lightbulb text-yellow"></i> System Checklist</h4>
+                                        <ul>
+                                            <li><i class="fa-solid fa-check text-green"></i> Questions generated match chosen domain</li>
+                                            <li><i class="fa-solid fa-check text-green"></i> Timer allocated per answer: 90s</li>
+                                            <li><i class="fa-solid fa-check text-green"></i> Speech API support verified</li>
+                                        </ul>
+                                    </div>
+
+                                    <button class="btn btn-primary btn-block btn-lg" id="start-interview-btn">
+                                        <i class="fa-solid fa-circle-play"></i> Initialize AI Session
+                                    </button>
+                                    <button class="btn btn-outline btn-block btn-lg" id="schedule-interview-btn" style="margin-top: 10px;">
+                                        <i class="fa-solid fa-calendar-plus"></i> Schedule Mock Session
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. INTERVIEW ROOM VIEW -->
+                <section id="interview-room" class="content-view">
+                    <div class="interview-room-container">
+                        <!-- Interview Status Bar -->
+                        <div class="glass-panel interview-header-panel">
+                            <div class="interview-header-info">
+                                <span class="interview-badge" id="room-category-badge">JavaScript</span>
+                                <span class="interview-badge badge-blue" id="room-difficulty-badge">Medium</span>
+                                <span class="question-tracker" id="room-question-tracker">Question 1 of 5</span>
+                            </div>
+                            <div class="interview-timer-box">
+                                <i class="fa-solid fa-hourglass-half"></i>
+                                <span class="timer-value" id="room-timer">90s</span>
+                            </div>
+                        </div>
+
+                        <!-- Center AI Interviewer Screen -->
+                        <div class="interviewer-layout">
+                            <div class="glass-panel interviewer-bot-panel">
+                                <div class="avatar-ring-container">
+                                    <div class="avatar-pulse-ring" id="avatar-pulse"></div>
+                                    <div class="avatar-icon-box">
+                                        <i class="fa-solid fa-microchip-ai"></i>
+                                    </div>
+                                </div>
+                                <div class="bot-chat-bubble">
+                                    <div class="bot-header">
+                                        <h4>PrepAI Interviewer</h4>
+                                        <div class="tts-controls">
+                                            <button class="tts-btn" id="tts-play" title="Play Question"><i class="fa-solid fa-play"></i></button>
+                                            <button class="tts-btn" id="tts-pause" title="Pause"><i class="fa-solid fa-pause"></i></button>
+                                            <button class="tts-btn" id="tts-replay" title="Replay"><i class="fa-solid fa-rotate-left"></i></button>
+                                        </div>
+                                    </div>
+                                    <p class="question-text" id="room-question-text">
+                                        Loading your interview question. Please get ready...
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Answer Input Box -->
+                        <div class="glass-panel answer-input-panel">
+                            <div class="input-header">
+                                <h3><i class="fa-solid fa-keyboard"></i> Your Answer Input</h3>
+                                <div class="speech-status-indicator" id="stt-status">
+                                    <span class="status-dot"></span>
+                                    <span class="status-text">Mic Idle</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Speech recording feedback visualizer -->
+                            <div class="speech-waves" id="speech-waves-container">
+                                <span></span><span></span><span></span><span></span><span></span>
+                            </div>
+
+                            <textarea id="room-answer-textarea" class="answer-textarea" placeholder="Speak your answer clearly using the mic or type it here directly..."></textarea>
+
+                            <div class="answer-actions">
+                                <div class="stt-buttons-group">
+                                    <button class="btn btn-outline" id="stt-start-btn">
+                                        <i class="fa-solid fa-microphone"></i> Start Mic
+                                    </button>
+                                    <button class="btn btn-danger hidden" id="stt-stop-btn">
+                                        <i class="fa-solid fa-microphone-slash"></i> Stop Mic
+                                    </button>
+                                    <button class="btn btn-outline" id="stt-retry-btn" title="Clear and retry answer">
+                                        <i class="fa-solid fa-eraser"></i> Clear
+                                    </button>
+                                </div>
+                                <div class="submission-group">
+                                    <button class="btn btn-primary btn-lg" id="submit-answer-btn">
+                                        Next Question <i class="fa-solid fa-chevron-right"></i>
+                                    </button>
+                                    <button class="btn btn-success btn-lg hidden" id="finish-interview-btn">
+                                        Finish & Evaluate <i class="fa-solid fa-circle-check"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. RESUME ANALYZER VIEW -->
+                <section id="resume-analyzer" class="content-view">
+                    <div class="analyzer-layout">
+                        <!-- Left pane: upload and config -->
+                        <div class="glass-panel upload-config-panel">
+                            <h3 class="panel-title"><i class="fa-solid fa-file-arrow-up"></i> ATS Resume Scan</h3>
+                            <p class="panel-description">Upload your resume to check your technical match score, extract missing keywords, and view suggestions to optimize for applicant tracking systems.</p>
+                            
+                            <div class="dropzone-area" id="resume-dropzone">
+                                <i class="fa-solid fa-cloud-arrow-up dropzone-icon"></i>
+                                <p class="dropzone-text">Drag and drop your file here, or click to upload</p>
+                                <span class="file-limits">Supported formats: PDF, DOCX, TXT (Max 5MB)</span>
+                                <input type="file" id="resume-analyzer-file" accept=".pdf,.docx,.txt" class="hidden">
+                            </div>
+
+                            <!-- Mock resume content paste option -->
+                            <div class="paste-fallback-box">
+                                <label for="resume-paste-text">Or paste resume text contents below:</label>
+                                <textarea id="resume-paste-text" placeholder="Paste your resume summary, experience, and skills here for instant evaluation..."></textarea>
+                            </div>
+
+                            <button class="btn btn-primary btn-block btn-lg" id="analyze-resume-btn">
+                                <i class="fa-solid fa-chart-line"></i> Run AI Resume Scan
+                            </button>
+                        </div>
+
+                        <!-- Right pane: analysis results -->
+                        <div class="glass-panel results-analysis-panel hidden" id="analyzer-results-box">
+                            <div class="results-header">
+                                <h3 class="panel-title"><i class="fa-solid fa-clipboard-check"></i> Analysis Dashboard</h3>
+                                <span class="timestamp-badge" id="resume-analysis-date">Analyzed just now</span>
+                            </div>
+
+                            <div class="score-ring-section">
+                                <div class="radial-outer large-radial" id="resume-ats-score-radial" style="background: conic-gradient(var(--accent-purple) 0deg, var(--glass-border) 0deg);">
+                                    <div class="radial-inner">
+                                        <span class="radial-value-large" id="resume-ats-score-text">0%</span>
+                                    </div>
+                                </div>
+                                <div class="score-summary-details">
+                                    <h4>ATS Compatibility Rank</h4>
+                                    <p id="resume-ats-verdict">Good match but improvements can be made to optimize relevance.</p>
+                                </div>
+                            </div>
+
+                            <hr class="panel-divider">
+
+                            <div class="analysis-tabs">
+                                <button class="tab-btn active" data-target="ats-skills-tab">Extracted Keywords</button>
+                                <button class="tab-btn" data-target="ats-missing-tab">Missing Skills</button>
+                                <button class="tab-btn" data-target="ats-recs-tab">Suggestions</button>
+                            </div>
+
+                            <div class="tab-contents">
+                                <div class="tab-pane active" id="ats-skills-tab">
+                                    <h4>Skills / Tools Identified</h4>
+                                    <div class="skills-tag-list" id="resume-extracted-skills">
+                                        <!-- Populated dynamically -->
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="ats-missing-tab">
+                                    <h4>Recommended Keywords to Add</h4>
+                                    <div class="skills-tag-list" id="resume-missing-skills">
+                                        <!-- Populated dynamically -->
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="ats-recs-tab">
+                                    <h4>Improvement Recommendations</h4>
+                                    <ul class="recs-list" id="resume-recommendations-list">
+                                        <!-- Populated dynamically -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. PERFORMANCE ANALYTICS VIEW -->
+                <section id="performance" class="content-view">
+                    <!-- Analytics Grid -->
+                    <div class="charts-grid">
+                        <div class="chart-card glass-panel">
+                            <h3><i class="fa-solid fa-chart-line text-blue"></i> Daily & Weekly Progress</h3>
+                            <div class="chart-container">
+                                <canvas id="lineChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card glass-panel">
+                            <h3><i class="fa-solid fa-chart-bar text-purple"></i> Category Performance</h3>
+                            <div class="chart-container">
+                                <canvas id="barChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card glass-panel">
+                            <h3><i class="fa-solid fa-chart-pie text-green"></i> Interview Completion Status</h3>
+                            <div class="chart-container">
+                                <canvas id="doughnutChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card glass-panel">
+                            <h3><i class="fa-solid fa-shield-halved text-orange"></i> Skills Balance Radar</h3>
+                            <div class="chart-container">
+                                <canvas id="radarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. INTERVIEW HISTORY VIEW -->
+                <section id="history" class="content-view">
+                    <div class="glass-panel filter-panel">
+                        <div class="filter-row">
+                            <div class="search-input-wrapper">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="history-search-input" placeholder="Search by category, keywords, or feedback...">
+                            </div>
+                            <div class="selectors-wrapper">
+                                <select id="history-filter-difficulty">
+                                    <option value="All">All Difficulties</option>
+                                    <option value="Easy">Easy</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Hard">Hard</option>
+                                </select>
+                                <select id="history-filter-score">
+                                    <option value="All">All Scores</option>
+                                    <option value="High">High Score (>80)</option>
+                                    <option value="Low">Low Score (&le;80)</option>
+                                </select>
+                                <select id="history-sort">
+                                    <option value="newest">Newest First</option>
+                                    <option value="oldest">Oldest First</option>
+                                    <option value="score-desc">Highest Score</option>
+                                    <option value="score-asc">Lowest Score</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- History logs -->
+                    <div class="glass-panel table-panel">
+                        <div class="panel-header-actions">
+                            <h3 class="panel-title"><i class="fa-solid fa-clock-rotate-left"></i> Completed Interviews</h3>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Category</th>
+                                        <th>Difficulty</th>
+                                        <th>Questions</th>
+                                        <th>Score</th>
+                                        <th>Duration</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-table-rows">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. QUESTION BANK VIEW -->
+                <section id="question-bank" class="content-view">
+                    <!-- Filters and Add Actions -->
+                    <div class="glass-panel filter-panel">
+                        <div class="filter-row">
+                            <div class="search-input-wrapper">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="qbank-search-input" placeholder="Search question texts, expected answers, or keywords...">
+                            </div>
+                            <div class="selectors-wrapper">
+                                <select id="qbank-filter-category">
+                                    <option value="All">All Categories</option>
+                                    <!-- Categories generated dynamically -->
+                                </select>
+                                <select id="qbank-filter-difficulty">
+                                    <option value="All">All Difficulties</option>
+                                    <option value="Easy">Easy</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Hard">Hard</option>
+                                </select>
+                                <button class="btn btn-primary" id="qbank-add-btn">
+                                    <i class="fa-solid fa-circle-plus"></i> Add Question
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Questions Grid -->
+                    <div class="questions-grid" id="qbank-cards-container">
+                        <!-- Populated dynamically -->
+                    </div>
+                </section>
+
+                <!-- 9. CAREER GUIDANCE VIEW -->
+                <section id="career-guidance" class="content-view">
+                    <div class="guidance-layout">
+                        <!-- Left pane: evaluation summary -->
+                        <div class="glass-panel readiness-card">
+                            <h3 class="panel-title"><i class="fa-solid fa-star-half-stroke"></i> Career Profile Assessment</h3>
+                            
+                            <div class="readiness-gauge-box">
+                                <div class="radial-outer large-radial" id="career-readiness-radial" style="background: conic-gradient(var(--accent-purple) 0deg, var(--glass-border) 0deg);">
+                                    <div class="radial-inner">
+                                        <span class="radial-value-large" id="career-readiness-text">0%</span>
+                                    </div>
+                                </div>
+                                <div class="readiness-status">
+                                    <h4>Interview Readiness Score</h4>
+                                    <span class="status-pill status-ready" id="career-readiness-pill">Novice</span>
+                                </div>
+                            </div>
+                            
+                            <hr class="panel-divider">
+                            
+                            <div class="career-jobs-box">
+                                <h4>Suggested Job Roles</h4>
+                                <ul class="jobs-list" id="career-job-suggestions">
+                                    <!-- Populated dynamically -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Right pane: recommendations and roadmap -->
+                        <div class="glass-panel roadmap-card">
+                            <h3 class="panel-title"><i class="fa-solid fa-map-signs"></i> Learning Roadmap</h3>
+                            
+                            <div class="skills-gap-analysis">
+                                <h4>Skills Gap Analyzer</h4>
+                                <div class="gap-tags-container">
+                                    <div class="gap-block">
+                                        <h5><i class="fa-solid fa-circle-check text-green"></i> Acquired Skills</h5>
+                                        <div class="skills-tag-list" id="career-acquired-skills"></div>
+                                    </div>
+                                    <div class="gap-block">
+                                        <h5><i class="fa-solid fa-circle-plus text-purple"></i> Suggested Skills to Grow</h5>
+                                        <div class="skills-tag-list" id="career-recommended-skills"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="panel-divider">
+
+                            <h4>Milestone Steps</h4>
+                            <div class="roadmap-timeline" id="career-roadmap-timeline">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 10. LEADERBOARD VIEW -->
+                <section id="leaderboard" class="content-view">
+                    <div class="leaderboard-layout">
+                        <!-- Podiums -->
+                        <div class="leaderboard-podium-container">
+                            <div class="podium-item podium-second">
+                                <div class="podium-user-badge">
+                                    <i class="fa-solid fa-user-astronaut"></i>
+                                </div>
+                                <span class="podium-rank">2</span>
+                                <h4 class="podium-name">Jane Stack</h4>
+                                <span class="podium-score">96.5 Avg</span>
+                                <span class="podium-streak">🔥 14 days</span>
+                            </div>
+                            <div class="podium-item podium-first">
+                                <div class="podium-crown"><i class="fa-solid fa-crown text-yellow"></i></div>
+                                <div class="podium-user-badge">
+                                    <i class="fa-solid fa-user-ninja"></i>
+                                </div>
+                                <span class="podium-rank">1</span>
+                                <h4 class="podium-name">Dev Master</h4>
+                                <span class="podium-score">98.2 Avg</span>
+                                <span class="podium-streak">🔥 24 days</span>
+                            </div>
+                            <div class="podium-item podium-third">
+                                <div class="podium-user-badge">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                </div>
+                                <span class="podium-rank">3</span>
+                                <h4 class="podium-name">Code Runner</h4>
+                                <span class="podium-score">94.0 Avg</span>
+                                <span class="podium-streak">🔥 8 days</span>
+                            </div>
+                        </div>
+
+                        <!-- Top list -->
+                        <div class="glass-panel leaderboard-list-panel">
+                            <h3 class="panel-title"><i class="fa-solid fa-trophy"></i> Top Performing Candidates</h3>
+                            <div class="leaderboard-list" id="leaderboard-list-container">
+                                <!-- Generated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 11. BONUS MODULES (PRACTICE SUITES) -->
+                <section id="bonus-modules" class="content-view">
+                    <!-- Bonus Selection Cards -->
+                    <div class="bonus-cards-grid">
+                        <!-- Coding Round -->
+                        <div class="bonus-card glass-panel" onclick="openBonusSuite('coding')">
+                            <div class="bonus-icon purple-gradient">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h3>Coding Simulator</h3>
+                            <p>Complete algorithmic programming questions in an interactive sandbox code editor with direct evaluations.</p>
+                            <span class="bonus-link">Launch Sandbox <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                        
+                        <!-- Aptitude Test -->
+                        <div class="bonus-card glass-panel" onclick="openBonusSuite('aptitude')">
+                            <div class="bonus-icon blue-gradient">
+                                <i class="fa-solid fa-calculator"></i>
+                            </div>
+                            <h3>Aptitude Test Mode</h3>
+                            <p>Simulate Quantitative, Logical, and Verbal reasoning tests, matching top-tier assessment processes.</p>
+                            <span class="bonus-link">Start Quiz <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+
+                        <!-- MCQ Practice -->
+                        <div class="bonus-card glass-panel" onclick="openBonusSuite('mcq')">
+                            <div class="bonus-icon green-gradient">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+                            <h3>MCQ Practice Mode</h3>
+                            <p>Quick quiz session. Answer random multiple-choice queries to check conceptual understanding.</p>
+                            <span class="bonus-link">Open Quiz <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+
+                        <!-- Company-Specific Sets -->
+                        <div class="bonus-card glass-panel" onclick="openBonusSuite('company')">
+                            <div class="bonus-icon orange-gradient">
+                                <i class="fa-solid fa-building"></i>
+                            </div>
+                            <h3>Company Mock Sets</h3>
+                            <p>Tailored interview papers matching evaluation criteria of Google, Amazon, Microsoft, and service agencies (TCS, Infosys, etc.)</p>
+                            <span class="bonus-link">Browse Sets <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Sandbox View containers (hidden by default) -->
+                    <div id="bonus-suite-sandbox" class="bonus-suite-sandbox glass-panel hidden">
+                        <div class="sandbox-header">
+                            <h3 id="sandbox-title"><i class="fa-solid fa-code"></i> Coding Round Simulator</h3>
+                            <button class="btn btn-outline btn-sm" onclick="closeBonusSuite()"><i class="fa-solid fa-xmark"></i> Exit Suite</button>
+                        </div>
+                        <div class="sandbox-body" id="sandbox-body-content">
+                            <!-- Populated dynamically via script -->
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- MODAL WINDOWS -->
+    
+    <!-- 1. Question Form Modal (Add / Edit) -->
+    <div class="modal-overlay" id="qbank-modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 id="qbank-modal-title">Add New Question</h3>
+                <button class="close-modal-btn" onclick="closeQbankModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="qbank-form">
+                <input type="hidden" id="qbank-id">
+                
+                <div class="form-group">
+                    <label for="qbank-question-text">Question Text *</label>
+                    <textarea id="qbank-question-text" required placeholder="e.g. What is the difference between synchronous and asynchronous calls?"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="qbank-category">Category *</label>
+                        <select id="qbank-category" required>
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="qbank-difficulty">Difficulty *</label>
+                        <select id="qbank-difficulty" required>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="qbank-keywords">Keywords (Comma-separated) *</label>
+                    <input type="text" id="qbank-keywords" required placeholder="e.g. blocking, event loop, callbacks, thread, parallel">
+                </div>
+
+                <div class="form-group">
+                    <label for="qbank-expected-answer">Expected/Ideal Answer Model *</label>
+                    <textarea id="qbank-expected-answer" required placeholder="Provide a detailed ideal response structure. Helps matching algorithms."></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeQbankModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Question</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Interview Details Modal (History Detailed Review) -->
+    <div class="modal-overlay" id="history-details-modal">
+        <div class="modal-content glass-panel modal-lg">
+            <div class="modal-header">
+                <h3>Session Report Card</h3>
+                <button class="close-modal-btn" onclick="closeHistoryDetailsModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="history-details-content">
+                <!-- Populated dynamically -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="print-report-btn"><i class="fa-solid fa-print"></i> Print Report / Save PDF</button>
+                <button class="btn btn-primary" onclick="closeHistoryDetailsModal()">Close Window</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Schedule Interview Modal -->
+    <div class="modal-overlay" id="schedule-modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Schedule Mock Interview</h3>
+                <button class="close-modal-btn" onclick="closeScheduleModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="schedule-form">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="sched-title" style="display: block; margin-bottom: 5px; font-weight: 500;">Interview Title / Focus *</label>
+                    <input type="text" id="sched-title" required placeholder="e.g. System Design Mock" style="width: 100%; padding: 10px; border-radius: var(--border-radius-sm); border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.05); color: var(--text-primary);">
+                </div>
+                <div class="form-row" style="display: flex; gap: 15px; margin-bottom: 15px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="sched-date" style="display: block; margin-bottom: 5px; font-weight: 500;">Date *</label>
+                        <input type="date" id="sched-date" required style="width: 100%; padding: 10px; border-radius: var(--border-radius-sm); border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.05); color: var(--text-primary);">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="sched-time" style="display: block; margin-bottom: 5px; font-weight: 500;">Time *</label>
+                        <input type="time" id="sched-time" required style="width: 100%; padding: 10px; border-radius: var(--border-radius-sm); border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.05); color: var(--text-primary);">
+                    </div>
+                </div>
+                <div class="form-row" style="display: flex; gap: 15px; margin-bottom: 20px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="sched-category" style="display: block; margin-bottom: 5px; font-weight: 500;">Category *</label>
+                        <select id="sched-category" required style="width: 100%; padding: 10px; border-radius: var(--border-radius-sm); border: 1px solid var(--glass-border); background: rgba(18, 19, 45, 0.95); color: var(--text-primary);">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="sched-difficulty" style="display: block; margin-bottom: 5px; font-weight: 500;">Difficulty *</label>
+                        <select id="sched-difficulty" required style="width: 100%; padding: 10px; border-radius: var(--border-radius-sm); border: 1px solid var(--glass-border); background: rgba(18, 19, 45, 0.95); color: var(--text-primary);">
+                            <option value="Easy">Easy</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeScheduleModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-calendar-check"></i> Book Session</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript code -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,731 @@
+{
+  "users": [
+    {
+      "id": "user1",
+      "fullName": "Alex Coder",
+      "email": "alex.coder@example.com",
+      "password": "password123",
+      "role": "User",
+      "phone": "+1 (555) 123-4567",
+      "skills": [
+        "JavaScript",
+        "React",
+        "Node.js",
+        "Python",
+        "SQL",
+        "HTML/CSS"
+      ],
+      "education": [
+        {
+          "degree": "B.S. in Computer Science",
+          "school": "Tech University",
+          "year": "2024"
+        }
+      ],
+      "experience": [
+        {
+          "role": "Frontend Intern",
+          "company": "WebCorp Solutions",
+          "duration": "6 Months"
+        }
+      ],
+      "targetJobRole": "Full Stack Developer",
+      "resumeName": "Alex_Coder_Resume.pdf",
+      "linkedin": "https://linkedin.com/in/alex-coder",
+      "github": "https://github.com/alex-coder"
+    },
+    {
+      "id": "admin1",
+      "fullName": "Admin Master",
+      "email": "admin@prepai.com",
+      "password": "admin123",
+      "role": "Admin",
+      "phone": "+1 (555) 987-6543",
+      "skills": [
+        "Database Administration",
+        "AI Architectures",
+        "System Admin"
+      ],
+      "education": [],
+      "experience": [],
+      "targetJobRole": "System Administrator",
+      "resumeName": "",
+      "linkedin": "",
+      "github": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the difference between a Process and a Thread?",
+      "category": "Operating Systems",
+      "difficulty": "Easy",
+      "keywords": [
+        "memory",
+        "address space",
+        "resource",
+        "lightweight",
+        "overhead",
+        "execution"
+      ],
+      "expectedAnswer": "A process is an independent executing program with its own address space and resources allocated by the OS, while a thread is a lightweight unit of execution within a process that shares the parent process's memory space and resources, resulting in lower creation and context-switch overhead."
+    },
+    {
+      "id": 2,
+      "question": "Explain the concept of Deadlock and the four conditions required for it to occur.",
+      "category": "Operating Systems",
+      "difficulty": "Medium",
+      "keywords": [
+        "mutual exclusion",
+        "hold and wait",
+        "no preemption",
+        "circular wait",
+        "resource allocation"
+      ],
+      "expectedAnswer": "A deadlock is a state where a set of processes are blocked because each process is holding a resource and waiting for another resource held by some other process. The four Coffman conditions are: Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait."
+    },
+    {
+      "id": 3,
+      "question": "Explain the Event Loop in JavaScript and how it handles asynchronous execution.",
+      "category": "JavaScript",
+      "difficulty": "Hard",
+      "keywords": [
+        "call stack",
+        "callback queue",
+        "microtask",
+        "macrotask",
+        "non-blocking",
+        "event loop"
+      ],
+      "expectedAnswer": "The event loop is a mechanism that allows JavaScript to perform non-blocking I/O operations despite being single-threaded. It constantly monitors the call stack and the callback queues (microtask and macrotask queues). When the call stack is empty, it pushes tasks from the microtask queue (like Promise resolve handlers) and then the macrotask queue (like setTimeout callbacks) onto the stack for execution."
+    },
+    {
+      "id": 4,
+      "question": "Explain the difference between let, var, and const in JavaScript.",
+      "category": "JavaScript",
+      "difficulty": "Easy",
+      "keywords": [
+        "scope",
+        "block",
+        "function",
+        "hoisting",
+        "reassignment",
+        "redeclaration"
+      ],
+      "expectedAnswer": "var is function-scoped and hoisted with undefined, allowing redeclaration. let and const are block-scoped and not redeclarable within the same scope. let allows reassignment, while const does not and must be initialized when declared."
+    },
+    {
+      "id": 5,
+      "question": "What are Closures in JavaScript and what is a practical use case for them?",
+      "category": "JavaScript",
+      "difficulty": "Medium",
+      "keywords": [
+        "lexical environment",
+        "scope",
+        "inner function",
+        "encapsulation",
+        "private variables",
+        "state"
+      ],
+      "expectedAnswer": "A closure is the combination of a function bundled together with references to its surrounding state (the lexical environment). In other words, a closure gives an inner function access to the outer function's scope even after the outer function has returned. A practical use case is data privacy / encapsulation to create private variables."
+    },
+    {
+      "id": 6,
+      "question": "What is the Virtual DOM in React and how does it optimize performance?",
+      "category": "React",
+      "difficulty": "Easy",
+      "keywords": [
+        "reconciliation",
+        "diffing algorithm",
+        "real DOM",
+        "in-memory",
+        "batch update",
+        "rendering"
+      ],
+      "expectedAnswer": "The Virtual DOM is a lightweight, in-memory representation of the real DOM. When state changes, React updates the Virtual DOM, compares it with a snapshot of the previous Virtual DOM using a diffing algorithm (Reconciliation), and then batches updates to write only the changed parts to the real DOM, avoiding expensive layout repaints."
+    },
+    {
+      "id": 7,
+      "question": "Explain the rules of React Hooks and why they are executed in the same order.",
+      "category": "React",
+      "difficulty": "Medium",
+      "keywords": [
+        "top level",
+        "functional component",
+        "call order",
+        "array",
+        "index",
+        "conditional"
+      ],
+      "expectedAnswer": "The two main rules of hooks are: 1) Only call hooks at the top level (never inside loops, conditions, or nested functions), and 2) Only call hooks from React functional components or custom hooks. React relies on the order of hook calls to associate state variables with their values, stored in an internal array. Changing the order by calling hooks conditionally breaks this alignment."
+    },
+    {
+      "id": 8,
+      "question": "What is Concurrent Mode in React and how does it relate to Suspense?",
+      "category": "React",
+      "difficulty": "Hard",
+      "keywords": [
+        "interruptible",
+        "transitions",
+        "suspense",
+        "rendering",
+        "priority",
+        "fiber"
+      ],
+      "expectedAnswer": "Concurrent Mode (now concurrent features in React 18) allows React to pause, interrupt, or resume rendering updates based on priority. It prevents heavy render operations from blocking the main thread. Suspense leverages this by allowing components to wait for asynchronous data, showing fallback UI, and seamlessly rendering the component when the data is ready without causing jank."
+    },
+    {
+      "id": 9,
+      "question": "What is an Index in SQL and how does it improve query execution time?",
+      "category": "SQL",
+      "difficulty": "Easy",
+      "keywords": [
+        "b-tree",
+        "search",
+        "table scan",
+        "pointer",
+        "lookup",
+        "performance"
+      ],
+      "expectedAnswer": "An index is a database structure that speeds up retrieval operations on a table by providing a fast lookup path to rows, usually structured as a B-Tree. Instead of scanning the entire table (full table scan) from beginning to end, the database searches the index to find the pointer to the exact row, saving time and I/O operations."
+    },
+    {
+      "id": 10,
+      "question": "Describe the difference between INNER JOIN, LEFT JOIN, RIGHT JOIN, and FULL JOIN.",
+      "category": "SQL",
+      "difficulty": "Medium",
+      "keywords": [
+        "intersection",
+        "matching rows",
+        "null",
+        "all rows",
+        "left",
+        "right"
+      ],
+      "expectedAnswer": "INNER JOIN returns rows with matching values in both tables. LEFT JOIN returns all rows from the left table and matching rows from the right table (unmatched right rows get NULLs). RIGHT JOIN returns all rows from the right table and matching rows from the left table. FULL JOIN returns all rows when there is a match in either left or right table."
+    },
+    {
+      "id": 11,
+      "question": "What are Window Functions in SQL? Give examples of ROW_NUMBER(), RANK(), and DENSE_RANK().",
+      "category": "SQL",
+      "difficulty": "Hard",
+      "keywords": [
+        "over",
+        "partition by",
+        "order by",
+        "ranking",
+        "dense_rank",
+        "tie"
+      ],
+      "expectedAnswer": "Window functions perform calculations across a set of table rows that are related to the current row, without collapsing them into a single summary row. ROW_NUMBER() assigns a unique sequential integer to each row. RANK() assigns rank values with gaps if there are ties. DENSE_RANK() assigns consecutive rank values without gaps for ties."
+    },
+    {
+      "id": 12,
+      "question": "What are the ACID properties in a Database Management System?",
+      "category": "DBMS",
+      "difficulty": "Easy",
+      "keywords": [
+        "atomicity",
+        "consistency",
+        "isolation",
+        "durability",
+        "transaction",
+        "rollback"
+      ],
+      "expectedAnswer": "ACID properties guarantee reliable database transactions: Atomicity (all or nothing), Consistency (transaction leaves database in a valid state), Isolation (transactions execute independently without interference), and Durability (once committed, changes survive system crashes)."
+    },
+    {
+      "id": 13,
+      "question": "Explain the levels of Normalization: 1NF, 2NF, and 3NF.",
+      "category": "DBMS",
+      "difficulty": "Medium",
+      "keywords": [
+        "atomic values",
+        "partial dependency",
+        "transitive dependency",
+        "primary key",
+        "redundancy"
+      ],
+      "expectedAnswer": "1NF requires data to be atomic (no multi-valued attributes) and have a primary key. 2NF requires being in 1NF and eliminating partial key dependencies (every non-prime attribute must depend on the whole primary key). 3NF requires being in 2NF and eliminating transitive dependencies (non-prime attributes shouldn't depend on other non-prime attributes)."
+    },
+    {
+      "id": 14,
+      "question": "What are the differences between transaction isolation levels: Read Uncommitted, Read Committed, Repeatable Read, and Serializable?",
+      "category": "DBMS",
+      "difficulty": "Hard",
+      "keywords": [
+        "dirty read",
+        "non-repeatable read",
+        "phantom read",
+        "lock",
+        "concurrency"
+      ],
+      "expectedAnswer": "They define the visibility of changes made by one transaction to others. Read Uncommitted allows dirty reads (reading uncommitted data). Read Committed prevents dirty reads but allows non-repeatable reads. Repeatable Read prevents non-repeatable reads but allows phantom reads (new matching records). Serializable locks data to prevent all anomalies, offering maximum safety at the expense of concurrency."
+    },
+    {
+      "id": 15,
+      "question": "What are the differences between a List and a Tuple in Python?",
+      "category": "Python",
+      "difficulty": "Easy",
+      "keywords": [
+        "mutable",
+        "immutable",
+        "syntax",
+        "brackets",
+        "parentheses",
+        "memory",
+        "hashable"
+      ],
+      "expectedAnswer": "Lists are mutable, defined using square brackets `[]`, and are slower with more memory overhead. Tuples are immutable, defined using parentheses `()`, consume less memory, are faster, and can be used as dictionary keys because they are hashable."
+    },
+    {
+      "id": 16,
+      "question": "What are Python Decorators and how do you write a custom decorator?",
+      "category": "Python",
+      "difficulty": "Medium",
+      "keywords": [
+        "wrapper",
+        "higher-order function",
+        "args",
+        "kwargs",
+        "closure",
+        "modify behavior"
+      ],
+      "expectedAnswer": "A decorator is a function that takes another function as an argument, extends or modifies its behavior without modifying the original code, and returns a new function. Syntax involves a wrapper function inside the decorator that forwards calls using `*args` and `**kwargs` and returns the wrapped result."
+    },
+    {
+      "id": 17,
+      "question": "What is the Global Interpreter Lock (GIL) in Python and how does it affect multi-threaded programs?",
+      "category": "Python",
+      "difficulty": "Hard",
+      "keywords": [
+        "gil",
+        "cpython",
+        "single thread",
+        "cpu-bound",
+        "i-o bound",
+        "multiprocessing"
+      ],
+      "expectedAnswer": "The GIL is a mutex in CPython that prevents multiple native threads from executing Python bytecodes at once. This means only one thread executes Python code at any given time, making multi-threading ineffective for CPU-bound tasks. However, it is still useful for I/O-bound tasks. For CPU-bound parallel execution, multiprocessing is preferred."
+    },
+    {
+      "id": 18,
+      "question": "What is the difference between JDK, JRE, and JVM?",
+      "category": "Java",
+      "difficulty": "Easy",
+      "keywords": [
+        "compiler",
+        "runtime",
+        "development kit",
+        "virtual machine",
+        "bytecode",
+        "libraries"
+      ],
+      "expectedAnswer": "JVM (Java Virtual Machine) executes bytecode. JRE (Java Runtime Environment) consists of the JVM and standard libraries to run Java apps. JDK (Java Development Kit) contains the JRE, compiler (javac), debugger, and other tools necessary to develop Java applications."
+    },
+    {
+      "id": 19,
+      "question": "Explain how HashMap works internally in Java, including collision resolution.",
+      "category": "Java",
+      "difficulty": "Medium",
+      "keywords": [
+        "hashcode",
+        "equals",
+        "bucket",
+        "linked list",
+        "red-black tree",
+        "threshold",
+        "node"
+      ],
+      "expectedAnswer": "HashMap uses hashing via hashCode() to determine bucket indexes. Each bucket holds nodes. If multiple keys hash to the same index (collision), HashMap resolved collisions using a linked list. In Java 8, if a bucket size exceeds a threshold (8), the linked list is converted into a balanced Red-Black Tree to improve lookup time from O(N) to O(log N)."
+    },
+    {
+      "id": 20,
+      "question": "What are the Java Garbage Collection algorithms and how does the G1 Garbage Collector work?",
+      "category": "Java",
+      "difficulty": "Hard",
+      "keywords": [
+        "heap",
+        "young generation",
+        "old generation",
+        "g1",
+        "regions",
+        "stop the world",
+        "marking"
+      ],
+      "expectedAnswer": "Java uses various garbage collection algorithms like Serial, Parallel, CMS, and G1. G1 (Garbage First) collector partitions the heap into equal-sized regions. It tracks the amount of live data in these regions and collects the regions with the most garbage first (hence 'Garbage First') in a concurrent marking phase, aiming to minimize pause times."
+    },
+    {
+      "id": 21,
+      "question": "What is the difference between HTTP and HTTPS?",
+      "category": "Computer Networks",
+      "difficulty": "Easy",
+      "keywords": [
+        "ssl",
+        "tls",
+        "encryption",
+        "port 80",
+        "port 443",
+        "security",
+        "certificates"
+      ],
+      "expectedAnswer": "HTTP is plaintext communication over port 80, which is vulnerable to eavesdropping. HTTPS is HTTP wrapped in SSL/TLS encryption, communicating over port 443. It ensures confidentiality, data integrity, and authentication using digital certificates."
+    },
+    {
+      "id": 22,
+      "question": "Explain the TCP 3-Way Handshake process for establishing a connection.",
+      "category": "Computer Networks",
+      "difficulty": "Medium",
+      "keywords": [
+        "syn",
+        "syn-ack",
+        "ack",
+        "sequence number",
+        "connection",
+        "establishment"
+      ],
+      "expectedAnswer": "The TCP 3-way handshake establishes a reliable connection: 1) Client sends a SYN packet with a random sequence number. 2) Server replies with a SYN-ACK packet, acknowledging client's sequence number and sending its own. 3) Client replies with an ACK packet to acknowledge server's sequence number, establishing the connection."
+    },
+    {
+      "id": 23,
+      "question": "Describe the seven layers of the OSI Model and their primary functions.",
+      "category": "Computer Networks",
+      "difficulty": "Hard",
+      "keywords": [
+        "physical",
+        "data link",
+        "network",
+        "transport",
+        "session",
+        "presentation",
+        "application"
+      ],
+      "expectedAnswer": "The seven layers are: 1) Physical (raw bit transmission), 2) Data Link (framing and MAC addressing), 3) Network (IP routing and packet forwarding), 4) Transport (segmentation, TCP/UDP reliability), 5) Session (connection management), 6) Presentation (data formatting and encryption), and 7) Application (user services like HTTP, FTP)."
+    },
+    {
+      "id": 24,
+      "question": "What is the difference between SQL and NoSQL databases?",
+      "category": "DBMS",
+      "difficulty": "Easy",
+      "keywords": [
+        "relational",
+        "schema",
+        "scaling",
+        "tables",
+        "documents",
+        "key-value",
+        "acid"
+      ],
+      "expectedAnswer": "SQL databases are relational, table-based, enforce a strict schema, scale vertically, and support ACID transactions. NoSQL databases are non-relational, schema-less, document or key-value based, scale horizontally, and follow the BASE consistency model."
+    },
+    {
+      "id": 25,
+      "question": "What is the difference between Node.js and a browser runtime for JavaScript?",
+      "category": "Node.js",
+      "difficulty": "Easy",
+      "keywords": [
+        "window",
+        "global",
+        "fs module",
+        "filesystem",
+        "dom",
+        "v8 engine"
+      ],
+      "expectedAnswer": "Both run JavaScript using the V8 engine, but browsers provide DOM/window objects for client interaction and sandbox execution for security. Node.js provides a server runtime with global APIs and access to OS utilities, like the 'fs' module to read/write files and 'http' modules to spin up servers."
+    },
+    {
+      "id": 26,
+      "question": "What is the Event Emitter class in Node.js and how does it work?",
+      "category": "Node.js",
+      "difficulty": "Medium",
+      "keywords": [
+        "events",
+        "on listener",
+        "emit trigger",
+        "pub sub",
+        "asynchronous",
+        "callback"
+      ],
+      "expectedAnswer": "EventEmitter is a core class in Node.js events module. It allows objects to emit named events which cause registered listeners (callback functions) to be called. It implements a pub-sub pattern where you register listeners with `.on('event', callback)` and trigger them with `.emit('event', data)`."
+    },
+    {
+      "id": 27,
+      "question": "Explain Node.js streams and the difference between readable, writable, duplex, and transform streams.",
+      "category": "Node.js",
+      "difficulty": "Hard",
+      "keywords": [
+        "buffer",
+        "chunk",
+        "readable",
+        "writable",
+        "duplex",
+        "transform",
+        "pipe"
+      ],
+      "expectedAnswer": "Streams are collections of data that are read/written chunk-by-chunk instead of buffer-by-buffer, which is memory-efficient. Readable streams allow reading data (e.g. fs.createReadStream). Writable streams allow writing data (e.g. fs.createWriteStream). Duplex streams are both readable and writable (e.g. sockets). Transform streams are duplex streams that modify data as it is read/written (e.g. zlib compression)."
+    },
+    {
+      "id": 28,
+      "question": "Tell me about yourself and your background.",
+      "category": "HR Interview",
+      "difficulty": "Easy",
+      "keywords": [
+        "experience",
+        "education",
+        "passion",
+        "career",
+        "skills",
+        "projects"
+      ],
+      "expectedAnswer": "I am a software engineer with strong fundamentals in web development and algorithmic problem solving. I graduated with a degree in Computer Science, where I built projects in React, Node, and SQL. I am passionate about writing clean code and solving real-world challenges, which led me to apply for this role."
+    },
+    {
+      "id": 29,
+      "question": "Why do you want to work at our company?",
+      "category": "HR Interview",
+      "difficulty": "Medium",
+      "keywords": [
+        "culture",
+        "growth",
+        "innovation",
+        "mission",
+        "values",
+        "alignment"
+      ],
+      "expectedAnswer": "I want to work here because your company is an industry leader in tech innovation, and I align deeply with your mission. I've been following your recent projects, and the technical challenges you solve are exactly what I want to tackle. I believe this culture will foster my professional growth while I contribute value."
+    },
+    {
+      "id": 30,
+      "question": "Where do you see yourself in five years?",
+      "category": "HR Interview",
+      "difficulty": "Hard",
+      "keywords": [
+        "leadership",
+        "technical expertise",
+        "contribution",
+        "goals",
+        "growth"
+      ],
+      "expectedAnswer": "In five years, I see myself taking on leadership responsibilities, either as a tech lead or a senior engineer. I want to deepen my technical expertise in scalable architectures while mentoring junior developers and driving key product decisions that impact the company's growth."
+    },
+    {
+      "id": 31,
+      "question": "Describe a time when you had a conflict with a team member and how you resolved it.",
+      "category": "Behavioral Interview",
+      "difficulty": "Medium",
+      "keywords": [
+        "conflict",
+        "communication",
+        "listen",
+        "resolution",
+        "compromise",
+        "collaboration"
+      ],
+      "expectedAnswer": "Once during a group project, a teammate and I disagreed on database design. Instead of arguing, we scheduled a meeting, listed the pros and cons of both approaches objectively, listened to each other's points, and compromised by combining my schema structure with their caching strategies, resulting in a successful delivery."
+    },
+    {
+      "id": 32,
+      "question": "Describe a time when you failed a task or project. What did you learn?",
+      "category": "Behavioral Interview",
+      "difficulty": "Medium",
+      "keywords": [
+        "fail",
+        "mistake",
+        "learned",
+        "feedback",
+        "responsibility",
+        "improvement"
+      ],
+      "expectedAnswer": "In my previous internship, I missed a deployment deadline due to an unexpected production bug. I took full responsibility, worked late to resolve the issue, and set up automated unit checks. I learned the importance of buffer times, comprehensive staging testing, and early communication of roadblocks."
+    },
+    {
+      "id": 33,
+      "question": "A train running at the speed of 60 km/hr crosses a pole in 9 seconds. What is the length of the train?",
+      "category": "Aptitude",
+      "difficulty": "Easy",
+      "keywords": [
+        "meters",
+        "speed",
+        "time",
+        "distance",
+        "150",
+        "conversion"
+      ],
+      "expectedAnswer": "Speed = 60 * (5/18) m/s = 50/3 m/s. Time = 9 seconds. Distance = Speed * Time = (50/3) * 9 = 150 meters. Therefore, the length of the train is 150 meters."
+    },
+    {
+      "id": 34,
+      "question": "If 10 men can do a piece of work in 12 days, how many days will 15 men take to complete the same work?",
+      "category": "Aptitude",
+      "difficulty": "Medium",
+      "keywords": [
+        "8 days",
+        "man-days",
+        "inverse",
+        "proportion",
+        "work"
+      ],
+      "expectedAnswer": "Total work = 10 men * 12 days = 120 man-days. Days required by 15 men = 120 / 15 = 8 days. So, 15 men will complete the work in 8 days."
+    },
+    {
+      "id": 35,
+      "question": "What is an ETL pipeline and how does it differ from ELT?",
+      "category": "Data Engineering",
+      "difficulty": "Easy",
+      "keywords": [
+        "extract",
+        "transform",
+        "load",
+        "data warehouse",
+        "staging",
+        "data lake"
+      ],
+      "expectedAnswer": "ETL stands for Extract, Transform, Load, where data is extracted, transformed in a staging area, and loaded into a target data warehouse. ELT stands for Extract, Load, Transform, where data is loaded directly into the database or data lake, and transformation is done on-demand using the compute power of the storage engine."
+    },
+    {
+      "id": 36,
+      "question": "Compare Apache MapReduce and Apache Spark. Why is Spark generally faster?",
+      "category": "Data Engineering",
+      "difficulty": "Medium",
+      "keywords": [
+        "in-memory",
+        "disk",
+        "rdd",
+        "dag",
+        "caching",
+        "processing"
+      ],
+      "expectedAnswer": "MapReduce reads and writes intermediate data to physical disks after every map and reduce phase, causing massive I/O overhead. Spark processes data in-memory using Resilient Distributed Datasets (RDDs) and lazy evaluation with Directed Acyclic Graphs (DAGs), reducing disk I/O and resulting in speeds up to 100x faster."
+    },
+    {
+      "id": 37,
+      "question": "Design a real-time data streaming pipeline for analyzing website clickstream data.",
+      "category": "Data Engineering",
+      "difficulty": "Hard",
+      "keywords": [
+        "kafka",
+        "flink",
+        "spark streaming",
+        "s3",
+        "clickstream",
+        "schema registry"
+      ],
+      "expectedAnswer": "The pipeline starts with a tracking agent producing click events to an Apache Kafka or AWS Kinesis topic. Next, a stream processing engine like Apache Flink or Spark Streaming consumes events, performs time-windowed aggregations, validates schemas, and writes hot analytical data to a database like ClickHouse or Elasticsearch, and cold historical data to AWS S3 for batch processing."
+    }
+  ],
+  "interviews": [
+    {
+      "id": "int1",
+      "userId": "user1",
+      "date": "2026-06-20T10:00:00.000Z",
+      "category": "JavaScript",
+      "difficulty": "Medium",
+      "questionsCount": 2,
+      "score": 85,
+      "durationSeconds": 180,
+      "feedback": "Great understanding of closures and lexical scopes. Minor gaps in describing async stack execution details.",
+      "status": "Completed"
+    },
+    {
+      "id": "int2",
+      "userId": "user1",
+      "date": "2026-06-21T14:30:00.000Z",
+      "category": "Operating Systems",
+      "difficulty": "Easy",
+      "questionsCount": 2,
+      "score": 92,
+      "durationSeconds": 120,
+      "feedback": "Excellent response regarding processes vs threads. Technical keywords matched perfectly.",
+      "status": "Completed"
+    }
+  ],
+  "answers": [
+    {
+      "id": "ans1",
+      "interviewId": "int1",
+      "questionId": 4,
+      "userAnswer": "var is function scoped and hoisted, while let and const are block scoped. const can't be reassigned.",
+      "score": 88,
+      "feedback": "Correct explanation of scoping and reassignability. Keywords 'block' and 'scope' matched.",
+      "suggestions": "Elaborate more on hoisting differences, mentioning that let/const are in the Temporal Dead Zone."
+    },
+    {
+      "id": "ans2",
+      "interviewId": "int1",
+      "questionId": 5,
+      "userAnswer": "A closure is when an inner function can access the variables of an outer function even after the outer function has finished execution.",
+      "score": 82,
+      "feedback": "Good definition of closure. Mentioned lexical scope reference.",
+      "suggestions": "Include a practical example such as creating private variables or factory functions."
+    }
+  ],
+  "analytics": [
+    {
+      "id": "anal1",
+      "userId": "user1",
+      "date": "2026-06-15",
+      "interviewsCount": 1,
+      "avgScore": 75,
+      "questionsAnswered": 3
+    },
+    {
+      "id": "anal2",
+      "userId": "user1",
+      "date": "2026-06-18",
+      "interviewsCount": 2,
+      "avgScore": 80,
+      "questionsAnswered": 6
+    },
+    {
+      "id": "anal3",
+      "userId": "user1",
+      "date": "2026-06-20",
+      "interviewsCount": 1,
+      "avgScore": 85,
+      "questionsAnswered": 2
+    },
+    {
+      "id": "anal4",
+      "userId": "user1",
+      "date": "2026-06-21",
+      "interviewsCount": 1,
+      "avgScore": 92,
+      "questionsAnswered": 2
+    }
+  ],
+  "resumes": [
+    {
+      "id": "res1",
+      "userId": "user1",
+      "uploadedAt": "2026-06-21T18:00:00.000Z",
+      "score": 78,
+      "extractedSkills": [
+        "JavaScript",
+        "React",
+        "Node.js",
+        "Python",
+        "SQL",
+        "Git",
+        "HTML/CSS"
+      ],
+      "missingSkills": [
+        "Docker",
+        "Kubernetes",
+        "TypeScript",
+        "CI/CD"
+      ],
+      "recommendations": "Add projects demonstrating containerization (Docker) and typescript. Highlight experience with CI/CD tools.",
+      "atsSuggestions": "Use simple single-column formatting. Remove complex tables, icons, and graphics that can trip up ATS scanners."
+    }
+  ],
+  "settings": [
+    {
+      "id": "pref1",
+      "userId": "user1",
+      "darkMode": true,
+      "dailyTarget": 1,
+      "streak": 5,
+      "lastActiveDate": "2026-06-21"
+    }
+  ]
+}
